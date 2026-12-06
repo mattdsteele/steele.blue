@@ -31,7 +31,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy _site --project-name=steele-blue
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-      - run: npx webmention _site/atom.xml --debug --send
+      - run: npx webmention _site/atom.xml --limit 1 --debug --send
 
       - name: print deployment-url
         env:
